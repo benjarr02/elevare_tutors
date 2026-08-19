@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elevare Tutors — Data Analysis & Tutoring, Nairobi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F1B2E;
+    --deep-blue:#1E3358;
+    --line-blue:#3D5A85;
+    --paper:#F3F4EF;
+    --paper-2:#EAEBE2;
+    --white:#FFFFFF;
+    --gold:#C6952F;
+    --gold-dark:#8F6A1F;
+    --teal:#3C8C7E;
+    --teal-dark:#255F55;
+    --text-soft:#5B6472;
+    --line:rgba(15,27,46,0.12);
+    --radius:10px;
+    --serif:'Fraunces', Georgia, serif;
+    --sans:'Inter', -apple-system, sans-serif;
+    --mono:'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 32px;}
+  section{padding:96px 0;}
+  h1,h2,h3{font-family:var(--serif); font-weight:600; letter-spacing:-0.01em;}
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--teal-dark); margin-bottom:14px; display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:''; width:22px; height:1px; background:var(--gold);}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(243,244,239,0.92); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex; align-items:center; justify-content:space-between; padding:20px 32px; max-width:1120px; margin:0 auto;}
+  .brand{display:flex; align-items:baseline; gap:8px; font-family:var(--serif); font-size:21px; font-weight:600;}
+  .brand .mark{color:var(--gold-dark);}
+  .navlinks{display:flex; gap:34px; font-size:14px; font-weight:500;}
+  .navlinks a{color:var(--text-soft); transition:color .15s;}
+  .navlinks a:hover{color:var(--ink);}
+  .nav-cta{
+    font-family:var(--mono); font-size:13px; padding:10px 18px; border:1px solid var(--ink);
+    border-radius:999px; transition:background .15s, color .15s;
+  }
+  .nav-cta:hover{background:var(--ink); color:var(--white);}
+  .navbtn{display:none;}
+  @media (max-width:860px){
+    .navlinks{display:none;}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative; padding:88px 0 40px; overflow:hidden;}
+  .hero-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:center;}
+  .hero h1{font-size:56px; line-height:1.05; margin-bottom:22px;}
+  .hero h1 em{font-style:normal; color:var(--gold-dark);}
+  .hero p{font-size:17px; color:var(--text-soft); max-width:46ch; margin-bottom:34px;}
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono); font-size:13px; letter-spacing:0.02em; padding:14px 26px;
+    border-radius:999px; display:inline-flex; align-items:center; gap:8px; transition:transform .15s, background .15s, color .15s;
+  }
+  .btn-primary{background:var(--ink); color:var(--paper);}
+  .btn-primary:hover{background:var(--deep-blue);}
+  .btn-ghost{border:1px solid var(--line-blue); color:var(--ink);}
+  .btn-ghost:hover{background:var(--white);}
+
+  .chart-box{position:relative;}
+  .chart-caption{
+    font-family:var(--mono); font-size:11px; color:var(--text-soft); letter-spacing:0.05em;
+    display:flex; justify-content:space-between; margin-top:10px;
+  }
+  #trend-path{stroke-dasharray:640; stroke-dashoffset:640; animation:draw 2s ease forwards .3s;}
+  #trend-fill{opacity:0; animation:fadein 1.2s ease forwards 1.4s;}
+  .node{opacity:0; animation:popin .5s ease forwards;}
+  .node:nth-of-type(1){animation-delay:.5s;}
+  .node:nth-of-type(2){animation-delay:.95s;}
+  .node:nth-of-type(3){animation-delay:1.4s;}
+  .node:nth-of-type(4){animation-delay:1.85s;}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  @keyframes fadein{to{opacity:1;}}
+  @keyframes popin{from{opacity:0; transform:scale(0);} to{opacity:1; transform:scale(1);}}
+  @media (prefers-reduced-motion: reduce){
+    #trend-path, #trend-fill, .node{animation:none; opacity:1; stroke-dashoffset:0;}
+  }
+
+  /* ---------- Intro / About ---------- */
+  .about{border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--white);}
+  .about-grid{display:grid; grid-template-columns:0.7fr 1.3fr; gap:60px;}
+  .about h2{font-size:32px; margin-bottom:8px;}
+  .about-body p{color:var(--text-soft); font-size:16px; margin-bottom:16px; max-width:62ch;}
+  .stat-row{display:flex; gap:40px; margin-top:32px; flex-wrap:wrap;}
+  .stat{font-family:var(--mono);}
+  .stat .num{font-size:26px; color:var(--gold-dark); display:block;}
+  .stat .label{font-size:12px; color:var(--text-soft); text-transform:uppercase; letter-spacing:0.06em;}
+
+  /* ---------- Services ---------- */
+  .services h2{font-size:34px; margin-bottom:10px;}
+  .services > .wrap > p{color:var(--text-soft); max-width:56ch; margin-bottom:52px; font-size:16px;}
+  .service-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;}
+  .service-card{background:var(--paper); padding:34px 28px; transition:background .2s;}
+  .service-card:hover{background:var(--white);}
+  .service-num{font-family:var(--mono); font-size:12px; color:var(--teal-dark); margin-bottom:22px;}
+  .service-card h3{font-size:19px; margin-bottom:10px; font-weight:600;}
+  .service-card p{font-size:14.5px; color:var(--text-soft);}
+  @media (max-width:860px){ .service-grid{grid-template-columns:1fr;} }
+
+  /* ---------- How to order ---------- */
+  .order{background:var(--ink); color:var(--paper);}
+  .order .eyebrow{color:var(--gold);}
+  .order .eyebrow::before{background:var(--teal);}
+  .order h2{font-size:34px; color:var(--white); margin-bottom:52px;}
+  .order-row{display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative;}
+  .order-row::before{
+    content:''; position:absolute; top:19px; left:6%; right:6%; height:1px;
+    background:linear-gradient(to right, var(--teal), var(--gold));
+  }
+  .step{position:relative; padding-right:24px;}
+  .step-num{
+    font-family:var(--mono); font-size:14px; width:40px; height:40px; border-radius:50%;
+    background:var(--paper); color:var(--ink); display:flex; align-items:center; justify-content:center;
+    margin-bottom:22px; position:relative; z-index:2; font-weight:500;
+  }
+  .step h3{font-family:var(--sans); font-size:16px; font-weight:600; margin-bottom:8px; color:var(--white);}
+  .step p{font-size:14px; color:#B9C0CC;}
+  @media (max-width:860px){
+    .order-row{grid-template-columns:1fr; gap:36px;}
+    .order-row::before{display:none;}
+  }
+
+  /* ---------- Payments ---------- */
+  .payments{background:var(--paper-2); border-bottom:1px solid var(--line);}
+  .pay-flex{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:24px;}
+  .pay-flex h2{font-size:20px;}
+  .pay-flex p{color:var(--text-soft); font-size:14px; margin-top:6px;}
+  .pay-badges{display:flex; gap:12px; flex-wrap:wrap;}
+  .pay-badge{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.03em; padding:10px 16px;
+    border:1px solid var(--line-blue); border-radius:6px; background:var(--white); color:var(--deep-blue);
+    display:flex; align-items:center; gap:8px;
+  }
+  .pay-badge svg{width:20px; height:14px;}
+
+  /* ---------- Get started ---------- */
+  .start{background:var(--white);}
+  .start-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:64px;}
+  .start h2{font-size:34px; margin-bottom:14px;}
+  .start p.lead{color:var(--text-soft); max-width:44ch; margin-bottom:28px;}
+  .direct{
+    border-top:1px solid var(--line); margin-top:28px; padding-top:24px;
+  }
+  .direct .label{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--teal-dark); margin-bottom:8px;}
+  .direct a{font-family:var(--serif); font-size:19px; color:var(--gold-dark); border-bottom:1px solid var(--gold);}
+
+  form{display:flex; flex-direction:column; gap:18px;}
+  .field label{
+    font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.07em;
+    color:var(--text-soft); display:block; margin-bottom:8px;
+  }
+  .field input, .field textarea{
+    width:100%; border:1px solid var(--line); background:var(--paper); border-radius:8px;
+    padding:14px 16px; font-family:var(--sans); font-size:15px; color:var(--ink);
+    transition:border-color .15s, background .15s;
+  }
+  .field input:focus, .field textarea:focus{outline:none; border-color:var(--teal); background:var(--white);}
+  .field textarea{resize:vertical; min-height:120px;}
+  .form-note{font-size:12.5px; color:var(--text-soft); margin-top:-4px;}
+  @media (max-width:860px){ .start-grid, .about-grid{grid-template-columns:1fr;} }
+
+  /* ---------- Contact / Location ---------- */
+  .contact{background:var(--paper-2); border-top:1px solid var(--line);}
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;}
+  .contact-card{background:var(--paper); padding:36px 34px;}
+  .contact-card h3{font-size:14px; font-family:var(--mono); text-transform:uppercase; letter-spacing:0.08em; color:var(--teal-dark); margin-bottom:18px;}
+  .contact-row{display:flex; justify-content:space-between; align-items:baseline; padding:12px 0; border-top:1px solid var(--line);}
+  .contact-row:first-of-type{border-top:none;}
+  .contact-row .k{font-size:13px; color:var(--text-soft);}
+  .contact-row .v{font-family:var(--serif); font-size:16px; text-align:right;}
+  .contact-row .v a:hover{color:var(--gold-dark);}
+  .map-link{
+    display:inline-flex; align-items:center; gap:6px; margin-top:18px; font-family:var(--mono);
+    font-size:12px; color:var(--deep-blue); border-bottom:1px solid var(--line-blue); padding-bottom:2px;
+  }
+  @media (max-width:860px){ .contact-grid{grid-template-columns:1fr;} }
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--ink); color:#8C95A6; padding:40px 0; font-size:13px;}
+  .foot-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;}
+  .foot-row .brand{color:var(--paper); font-size:16px;}
+  .foot-row .brand .mark{color:var(--gold);}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="brand">Elevare<span class="mark">·</span>Tutors</div>
+    <div class="navlinks">
+      <a href="#services">Services</a>
+      <a href="#order">How to order</a>
+      <a href="#start">Get started</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="nav-cta" href="#start">Start a project</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Data analysis &amp; tutoring</div>
+      <h1>Make your data <em>make sense.</em></h1>
+      <p>Elevare Tutors helps people and businesses turn complex data into clear decisions. We pair proven statistical methods with plain-language visualizations, and personalized tutoring, so you build real confidence in a data-driven world.</p>
+      <div class="hero-actions">
+        <a href="#start" class="btn btn-primary">Start a project ↗</a>
+        <a href="#services" class="btn btn-ghost">See our services</a>
+      </div>
+    </div>
+    <div class="chart-box">
+      <svg viewBox="0 0 420 260" width="100%" role="img" aria-label="Rising trend line chart, representing growth from data clarity">
+        <line x1="20" y1="220" x2="400" y2="220" stroke="#0F1B2E" stroke-opacity="0.15"/>
+        <path id="trend-fill" d="M20,200 L110,160 L200,175 L290,90 L400,40 L400,220 L20,220 Z" fill="#C6952F" fill-opacity="0.08"/>
+        <path id="trend-path" d="M20,200 L110,160 L200,175 L290,90 L400,40" fill="none" stroke="#255F55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle class="node" cx="20" cy="200" r="5" fill="#255F55"/>
+        <circle class="node" cx="110" cy="160" r="5" fill="#255F55"/>
+        <circle class="node" cx="200" cy="175" r="5" fill="#255F55"/>
+        <circle class="node" cx="290" cy="90" r="5" fill="#C6952F"/>
+        <circle class="node" cx="400" cy="40" r="6" fill="#C6952F"/>
+      </svg>
+      <div class="chart-caption">
+        <span>RAW DATA</span>
+        <span>CLARITY</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about">
+  <div class="wrap about-grid">
+    <div>
+      <div class="eyebrow">Who we are</div>
+      <h2>Analysts and tutors, in one team.</h2>
+    </div>
+    <div class="about-body">
+      <p>Most data problems are really two problems: the data itself, and the confidence to work with it. We handle both. Our analysts clean, model, and visualize your data using proven statistical methods, while our tutors work alongside you, one on one, until the tools and the thinking behind them feel like your own.</p>
+      <p>Every engagement is built around your specific goals, not a generic package. Whether that means a single dashboard, a forecasting model, or a term of weekly tutoring, the plan reflects what you actually need.</p>
+      <div class="stat-row">
+        <div class="stat"><span class="num">6</span><span class="label">Core services</span></div>
+        <div class="stat"><span class="num">1:1</span><span class="label">Tutoring format</span></div>
+        <div class="stat"><span class="num">NBO</span><span class="label">Based in Nairobi</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="eyebrow">What we do</div>
+    <h2>Six ways we bring you closer to your data.</h2>
+    <p>From first cleanup to ongoing tutoring, each service can stand alone or combine into a full engagement, priced around the scope you choose.</p>
+    <div class="service-grid">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <h3>Data cleaning &amp; preprocessing</h3>
+        <p>We inspect, correct, and structure your raw data, so it's accurate, consistent, and genuinely ready for analysis.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <h3>Data visualization</h3>
+        <p>We turn dense spreadsheets into charts and dashboards that tell your data's story clearly, at a glance.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <h3>Predictive modeling</h3>
+        <p>We build statistical models that forecast trends and outcomes, so decisions look ahead instead of behind.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">04</div>
+        <h3>Data analysis tutoring</h3>
+        <p>Personalized one-on-one sessions that build your data skills and confidence, at your pace, on your own data.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">05</div>
+        <h3>Custom analytics solutions</h3>
+        <p>When a standard approach doesn't fit, we design an analytics solution tailored to your specific challenge.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">06</div>
+        <h3>Database management</h3>
+        <p>Expert help designing, optimizing, and maintaining databases, so your data stays fast, safe, and organized.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="order" id="order">
+  <div class="wrap">
+    <div class="eyebrow">Getting started is simple</div>
+    <h2>How to order</h2>
+    <div class="order-row">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Submit your inquiry</h3>
+        <p>Fill out our contact form with details about your project or tutoring needs.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Receive a quote</h3>
+        <p>We review your request and send back a detailed proposal and pricing.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Project commencement</h3>
+        <p>Once we agree on scope, we start your analysis project or schedule your tutoring sessions.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h3>Delivery &amp; support</h3>
+        <p>You receive your results, plus ongoing support to make sure everything works for you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="payments">
+  <div class="wrap pay-flex">
+    <div>
+      <h2>Accepted payment methods</h2>
+      <p>Pay securely by card or PayPal once your proposal is confirmed.</p>
+    </div>
+    <div class="pay-badges">
+      <span class="pay-badge"><svg viewBox="0 0 24 16" fill="none"><rect x="0.5" y="0.5" width="23" height="15" rx="2" stroke="currentColor"/><path d="M9 4L7 12H5L3 5c-.2-.6-.5-1-1-1" stroke="currentColor" stroke-width="0.8"/></svg>Visa</span>
+      <span class="pay-badge"><svg viewBox="0 0 24 16" fill="none"><rect x="0.5" y="0.5" width="23" height="15" rx="2" stroke="currentColor"/><circle cx="9" cy="8" r="4" stroke="currentColor" stroke-width="0.8"/><circle cx="15" cy="8" r="4" stroke="currentColor" stroke-width="0.8"/></svg>Mastercard</span>
+      <span class="pay-badge"><svg viewBox="0 0 24 16" fill="none"><rect x="0.5" y="0.5" width="23" height="15" rx="2" stroke="currentColor"/><path d="M5 5h14M5 8h14M5 11h9" stroke="currentColor" stroke-width="0.8"/></svg>American Express</span>
+      <span class="pay-badge"><svg viewBox="0 0 24 16" fill="none"><rect x="0.5" y="0.5" width="23" height="15" rx="2" stroke="currentColor"/><path d="M8 4h5c2 0 3 1 3 2.5S15 9 13 9H9l-1 4" stroke="currentColor" stroke-width="0.9" fill="none"/></svg>PayPal</span>
+    </div>
+  </div>
+</section>
+
+<section class="start" id="start">
+  <div class="wrap start-grid">
+    <div>
+      <div class="eyebrow">Get started</div>
+      <h2>Tell us what you're working on.</h2>
+      <p class="lead">Share a few details about your project or tutoring needs, and we'll follow up with next steps and a quote.</p>
+      <div class="direct">
+        <div class="label">Prefer email</div>
+        <a href="mailto:info@elevaretutors.co.ke">info@elevaretutors.co.ke</a>
+      </div>
+    </div>
+    <form onsubmit="event.preventDefault(); this.querySelector('.form-note').textContent='Thanks — replace this form action with your backend or form service to receive submissions.';">
+      <div class="field">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" placeholder="Your full name" required>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="you@example.com" required>
+      </div>
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="Tell us about your data or the tutoring you're after" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="align-self:flex-start; border:none; cursor:pointer;">Submit inquiry ↗</button>
+      <p class="form-note">This form is a static demo — connect it to your email or form service to start receiving messages.</p>
+    </form>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="eyebrow">Reach us</div>
+    <h2 style="font-size:30px; margin-bottom:34px;">Our location &amp; direct contact</h2>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3>Address</h3>
+        <p style="font-family:var(--serif); font-size:18px; line-height:1.5;">Church Lane, off Ridgeways Road,<br>00620 Nairobi, Kenya</p>
+        <a class="map-link" href="https://www.google.com/maps/place/Ridgeways+Road/@-1.2223019,36.8375936,15z/data=!4m6!3m5!1s0x182f16812836236b:0x7ed045d614138e4a!8m2!3d-1.2223019!4d36.8375936!16s%2Fm%2F09j049c?entry=ttu">View on map →</a>
+      </div>
+      <div class="contact-card">
+        <h3>Direct contact</h3>
+        <div class="contact-row">
+          <span class="k">Phone</span>
+          <span class="v"><a href="tel:+254792177224">+254 792 177 224</a></span>
+        </div>
+        <div class="contact-row">
+          <span class="k">WhatsApp</span>
+          <span class="v"><a href="https://wa.me/254792177224">+254 792 177 224</a></span>
+        </div>
+        <div class="contact-row">
+          <span class="k">Email</span>
+          <span class="v"><a href="mailto:info@elevaretutors.co.ke">info@elevaretutors.co.ke</a></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-row">
+    <div class="brand">Elevare<span class="mark">·</span>Tutors</div>
+    <div>© 2026 Elevare Tutors, Nairobi. Data, elevated.</div>
+  </div>
+</footer>
+
+</body>
+</html>
